@@ -18,6 +18,10 @@ class NoData(LookupError):
     pass
 
 
+class NotReady(Exception):
+    pass
+
+
 class PgParams(dict):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -457,10 +461,11 @@ class WarnCellManager:
 
     CELLS_CACHE_PATH = os.path.join(tempfile.gettempdir(), 'alert_cells.json')
 
-    @cached_property
-    def tree(self):
-        self.cell_meta = {}
-        self.cell_meta_by_id = {}
+    tree = None
+
+    def load(self):
+        cell_meta = {}
+        cell_meta_by_id = {}
         for f in self.get_cell_data()['features']:
             polygons = [
                 # shell, holes
@@ -476,9 +481,11 @@ class WarnCellManager:
                 'state': f['properties']['BUNDESLAND'],
                 'state_short': f['properties']['BL_KUERZEL'],
             }
-            self.cell_meta[p] = meta
-            self.cell_meta_by_id[meta['warn_cell_id']] = meta
-        return STRtree(list(self.cell_meta.keys()))
+            cell_meta[p] = meta
+            cell_meta_by_id[meta['warn_cell_id']] = meta
+        self.cell_meta = cell_meta
+        self.cell_meta_by_id = cell_meta_by_id
+        self.tree = STRtree(list(cell_meta.keys()))
 
     def get_cell_data(self):
         path = self.CELLS_CACHE_PATH
@@ -486,13 +493,23 @@ class WarnCellManager:
             resp = requests.get(
                 settings.WARN_CELLS_URL,
                 headers={'User-Agent': USER_AGENT},
+                timeout=30,
             )
-            with open(path, 'wb') as f:
+            resp.raise_for_status()
+            # Other workers may be reading or writing the same file
+            tmp_path = f'{path}.{os.getpid()}'
+            with open(tmp_path, 'wb') as f:
                 f.write(resp.content)
+            os.replace(tmp_path, path)
         with open(path) as f:
             return json.load(f)
 
+    def check_loaded(self):
+        if self.tree is None:
+            raise NotReady("Warn cells are not available yet")
+
     def find(self, lat, lon):
+        self.check_loaded()
         p = Point(lon, lat)
         cell = self.tree.geometries[self.tree.nearest(p)]
         if cell.distance(p) > 0.01:
@@ -500,8 +517,7 @@ class WarnCellManager:
         return self.cell_meta[cell]
 
     def get_meta(self, warn_cell_id):
-        # Make sure cells have been parsed
-        self.tree
+        self.check_loaded()
         return self.cell_meta_by_id[warn_cell_id]
 
 

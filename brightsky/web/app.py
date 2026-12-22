@@ -1,5 +1,7 @@
+import asyncio
 import base64
 import contextlib
+import logging
 from pathlib import Path
 from typing import Any, Annotated
 
@@ -31,6 +33,9 @@ from .params import (
     SynopParams,
     WeatherParams,
 )
+
+
+logger = logging.getLogger(__name__)
 
 
 with open(Path(__file__).parent / 'intro.md') as f:
@@ -68,8 +73,22 @@ async def init_connection(conn):
     )
 
 
+async def load_warn_cells():
+    while True:
+        try:
+            # Use a thread so that we don't block other requests
+            await asyncio.to_thread(query._warn_cells.load)
+            return
+        except Exception:
+            logger.exception("Failed to load warn cells, retrying in 60 s")
+            await asyncio.sleep(60)
+
+
 @contextlib.asynccontextmanager
 async def lifespan(app: FastAPI):
+    warn_cells_task = asyncio.create_task(load_warn_cells())
+    # Accept requests without warn cells if the DWD is slow or unavailable
+    await asyncio.wait([warn_cells_task], timeout=10)
     async with asyncpg.create_pool(
         dsn=settings.DATABASE_URL,
         min_size=1,
@@ -78,6 +97,7 @@ async def lifespan(app: FastAPI):
     ) as pool:
         ctx['pool'] = pool
         yield
+        warn_cells_task.cancel()
         del ctx['pool']
 
 
@@ -109,6 +129,14 @@ app = make_app()
 async def not_found(request, exc) -> NotFoundResponse:
     return ORJSONResponse(
         status_code=404,
+        content={'detail': str(exc)},
+    )
+
+
+@app.exception_handler(query.NotReady)
+async def not_ready(request, exc):
+    return ORJSONResponse(
+        status_code=503,
         content={'detail': str(exc)},
     )
 

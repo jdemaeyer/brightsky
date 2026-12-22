@@ -10,7 +10,6 @@ from fastapi.testclient import TestClient
 import brightsky
 from brightsky.export import DBExporter, SYNOPExporter
 from brightsky.parsers import CAPParser, RadarParser
-from brightsky.query import _warn_cells
 from brightsky.web import make_app
 
 from .utils import settings
@@ -300,7 +299,6 @@ def alerts_data(db, data_dir):
     p = CAPParser()
     fn = 'Z_CAP_C_EDZW_LATEST_PVW_STATUS_PREMIUMDWD_COMMUNEUNION_MUL.zip'
     p.exporter().export(p.parse(data_dir / fn))
-    _warn_cells.CELLS_CACHE_PATH = data_dir / 'alert_cells.json'
 
 
 def test_sources_required_parameters(data, api):

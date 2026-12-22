@@ -90,8 +90,10 @@ def db(_database):
 
 
 @pytest.fixture
-def api(db):
+def api(db, data_dir):
+    from brightsky.query import _warn_cells
     from brightsky.web import app
+    _warn_cells.CELLS_CACHE_PATH = data_dir / 'alert_cells.json'
     with TestClient(app) as client:
         yield client
 
