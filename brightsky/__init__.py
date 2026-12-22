@@ -16,4 +16,4 @@ warnings.filterwarnings(
 )
 
 
-__version__ = '2.2.14'
+__version__ = '2.2.15'
