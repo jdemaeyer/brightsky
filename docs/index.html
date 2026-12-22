@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Free JSON API for DWD open weather data.">
   <meta name="keywords" content="Weather API, JSON, Python, DWD, Open Data, Open Source">
   <meta name="author" content="Jakob de Maeyer">
@@ -19,86 +20,7 @@
   <link rel="icon" sizes="any" href="/favicon.svg">
 
   <link rel="stylesheet" href="/assets/roboto/roboto.css">
-  <link rel="stylesheet" href="/assets/normalize.css" type="text/css">
-  <link rel="stylesheet" href="/assets/sakura.css" type="text/css">
-
-  <style>
-    h1, h2, h3, h4, h5, h6 {
-      margin-bottom: .75em; }
-
-    pre {
-      margin: 75px 0;
-      font-size: .8em;
-      padding-left: 3em; }
-
-    pre em {
-      font-style: normal;
-      color: #52b788; }
-
-    .buttons {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .buttons a {
-      flex: 1 1 0;
-    }
-
-    a.boxed {
-      display: inline-block;
-      background-color: #fafbfc;
-      border: 1px solid rgba(27,31,35,.25);
-      border-radius: 5px;
-      color: #24292e;
-      text-align: center;
-      font-size: 1.6rem;
-      padding: 5px 10px;
-      margin: 0;
-      transition: background-color .2s cubic-bezier(0.3, 0, 0.5, 1);
-    }
-
-    a.boxed:hover {
-      background-color: #f3f4f6;
-      transition-duration: .1s;
-    }
-
-    a.boxed img {
-      height: 1em;
-      position: relative;
-      top: .1em;
-      margin-right: 8px; }
-
-    .subtitle {
-      font-weight: 400;
-      margin: 0;
-      margin-top: .5em;
-    }
-
-    .hero {
-      margin: 75px 0;
-      text-align: center; }
-
-    .hero h1 {
-      margin: 0;
-    }
-
-    .hero .title {
-      display: flex;
-      gap: 3rem;
-      margin-bottom: 1.5em;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .logos {
-      margin: 40px 0 20px;
-      display: flex;
-      justify-content: space-between; }
-
-    .logos img {
-      height: 100px; }
-  </style>
+  <link rel="stylesheet" href="/assets/brightsky.css">
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -121,26 +43,23 @@
 
 <body>
 
-  <div class="hero" style="text-align: left">
-    <div class="title">
-      <img src="/favicon.svg" style="height: 90px">
-      <div>
-        <h1>Bright Sky</h1>
-        <h5 class="subtitle">JSON API for DWD open weather data</h5>
-      </div>
-    </div>
+  <header>
+    <div class="logo"></div>
+    <h1>Bright Sky</h1>
+    <p class="subtitle">JSON API for DWD open weather data</p>
     <div class="buttons">
-      <a href="docs/" class="boxed"><img src="img/book.svg">Docs</a>
-      <a href="demo/" class="boxed"><img src="img/eye.svg">Demo</a>
-      <a href="https://github.com/jdemaeyer/brightsky/" class="boxed"><img src="img/github.svg">Source</a>
-      <a href="https://ko-fi.com/jdemaeyer" class="boxed"><img src="img/heart.svg">Donate</a>
+      <a href="docs/"><img src="img/book.svg" alt="">Docs</a>
+      <a href="demo/"><img src="img/eye.svg" alt="">Demo</a>
+      <a href="https://github.com/jdemaeyer/brightsky/"><img src="img/github.svg" alt="">Source</a>
+      <a href="https://ko-fi.com/jdemaeyer"><img src="img/heart.svg" alt="">Donate</a>
     </div>
-    <p style="text-align: center; margin-top: 1.5rem">
-      More live demos: <a href="demo/radar/">Weather Radar 📡</a> &middot; <a href="demo/alerts/">Weather Alerts 🚨</a>
+    <p class="more">
+      More live demos: <a href="demo/radar/">Weather radar</a> &middot; <a href="demo/alerts/">Weather alerts</a>
     </p>
-  </div>
+  </header>
 
-  <pre>
+  <div class="example">
+  <pre tabindex="0">
 $ curl <a href="https://api.brightsky.dev/weather?lat=52&lon=7.6&date=2020-04-21">https://api.brightsky.dev/weather?lat=52&lon=7.6&date=2020-04-21</a>
 
 {
@@ -165,32 +84,23 @@ $ curl <a href="https://api.brightsky.dev/weather?lat=52&lon=7.6&date=2020-04-21
     },
     ...
   ],
-  <em>"sources"</em>: [
-    {
-      <em>"id"</em>: 6007,
-      <em>"dwd_station_id"</em>: "01766",
-      <em>"wmo_station_id"</em>: "10315",
-      <em>"station_name"</em>: "Münster/Osnabrück",
-      <em>"observation_type"</em>: "historical",
-      <em>"first_record"</em>: "2020-01-01T00:00:00+00:00",
-      <em>"last_record"</em>: "2020-08-13T23:00:00+00:00",
-      <em>"lat"</em>: 52.1344,
-      <em>"lon"</em>: 7.6969,
-      <em>"height"</em>: 47.8,
-      <em>"distance"</em>: 16365
-    }
-  ]
+  <em>"sources"</em>: [ ... ]
 }</pre>
+  </div>
 
-  <h4>Hello! :)</h4>
-  <p>
-    The DWD (<a href="https://www.dwd.de/">Deutscher Wetterdienst</a>), as Germany's meteorological service, publishes a myriad of meteorological observations and calculations as part of their <a href="https://www.dwd.de/DE/leistungen/opendata/opendata.html">Open Data program</a>.
-  </p>
-  <p>
-  <strong>Bright Sky</strong> is an <a href="https://github.com/jdemaeyer/brightsky">open-source project</a> aiming to make some of the more popular data available in a free, simple JSON API. No API key required! Just head on over to our <a href="docs/">API Documentation</a> and start retrieving some weather records!
-  </p>
+  <section>
+    <h2>Hello! :)</h2>
+    <div>
+    <p>
+      The DWD (<a href="https://www.dwd.de/">Deutscher Wetterdienst</a>), as Germany's meteorological service, publishes a myriad of meteorological observations and calculations as part of their <a href="https://www.dwd.de/DE/leistungen/opendata/opendata.html">Open Data program</a>.
+    </p>
+    <p>
+    <strong>Bright Sky</strong> is an <a href="https://github.com/jdemaeyer/brightsky">open-source project</a> aiming to make some of the more popular data available in a free, simple JSON API. No API key required! Just head on over to our <a href="docs/">API Documentation</a> and start retrieving some weather records!
+    </p>
+    </div>
+  </section>
 
-  <div style="text-align: center; background-color: #f3f3e5; padding: .5em 2em; margin: 32px 0">
+  <aside>
     <p>
       I build and maintain Bright Sky in my spare time as my way to give back
       to the open-source community. The steadily rising number of requests and
@@ -203,71 +113,82 @@ $ curl <a href="https://api.brightsky.dev/weather?lat=52&lon=7.6&date=2020-04-21
       and help cover server costs. If you want to support me and the project,
       please feel welcome to
     </p>
-    <p style="text-align: center">
-      <a href="https://ko-fi.com/jdemaeyer" class="boxed" style="width: 200px">
-        <img src="img/coffee.svg">
-        Buy Me a Coffee
-      </a>
-      <span style="margin: 0 20px">
-        or
-      </span>
-      <a href="https://github.com/sponsors/jdemaeyer/" class="boxed" style="width: 200px">
-        <img src="img/heart.svg">
-        Become a Sponsor
-      </a>
+    <div class="buttons">
+      <a href="https://ko-fi.com/jdemaeyer"><img src="img/coffee.svg" alt="">Buy Me a Coffee</a>
+      <a href="https://github.com/sponsors/jdemaeyer/"><img src="img/heart.svg" alt="">Become a Sponsor</a>
+    </div>
+  </aside>
+
+  <section>
+    <h2>What's new?!</h2>
+    <div>
+    <ul>
+      <li><em>August 8, 2023</em> Released <a href="https://github.com/jdemaeyer/brightsky">v2.1</a> with <a href="/docs/#/operations/getRadar">weather radar</a>, <a href="/docs/#/operations/getWeather">precipitation probabilities</a>, <a href="/docs/#/operations/getWeather">solar radiation</a>, <a href="/docs/#/operations/getAlerts">weather alerts</a>, and a <a href="/docs/">refactored documentation</a>!</li>
+      <li><em>March 21, 2023</em> Bright Sky's parsing components are now available in a separate, dependency-free Python package named <a href="https://github.com/jdemaeyer/dwdparse"><code>dwdparse</code></a>.</li>
+      <li><em>March 24, 2021</em> CORS requests are now allowed from all origins.</li>
+      <li><em>October 13, 2020</em> Released <a href="https://github.com/jdemaeyer/brightsky">v1.0</a> 🎉.</li>
+      <li><em>July 22, 2020</em> Added <a href="/docs/#/operations/getWeather"><code>icon</code> field</a>.</li>
+      <li><em>July 13, 2020</em> <a href="https://github.com/jdemaeyer/brightsky-infrastructure">Published infrastructure</a>, it's easy to run your own Bright Sky!</li>
+      <li><em>June 26, 2020</em> Added <a href="/docs/#/operations/getCurrentWeather"><code>current_weather</code> endpoint</a>.</li>
+    </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Feedback and Support</h2>
+    <div>
+    <p>
+    Bright Sky is under active development! If you have any thoughts, questions, feature requests, or other feedback, please feel very welcome to <a href="mailto:jakob@brightsky.dev">shoot me an email</a> or <a href="https://github.com/jdemaeyer/brightsky/issues/new">open an issue</a> in our GitHub repo.
     </p>
-  </div>
+    </div>
+  </section>
 
-  <h4>What's new?!</h4>
-  <ul>
-    <li><em>August 8, 2023</em>: Released <a href="https://github.com/jdemaeyer/brightsky">v2.1</a> with <a href="/docs/#/operations/getRadar">weather radar</a>, <a href="/docs/#/operations/getWeather">precipitation probabilities</a>, <a href="/docs/#/operations/getWeather">solar radiation</a>, <a href="/docs/#/operations/getAlerts">weather alerts</a>, and a <a href="/docs/">refactored documentation</a>!</li>
-    <li><em>March 21, 2023</em>: Bright Sky's parsing components are now available in a separate, dependency-free Python package named <a href="https://github.com/jdemaeyer/dwdparse"><code>dwdparse</code></a>.</li>
-    <li><em>March 24, 2021</em>: CORS requests are now allowed from all origins.</li>
-    <li><em>October 13, 2020</em>: Released <a href="https://github.com/jdemaeyer/brightsky">v1.0</a> 🎉.</li>
-    <li><em>July 22, 2020</em>: Added <a href="/docs/#/operations/getWeather"><code>icon</code> field</a>.</li>
-    <li><em>July 13, 2020</em>: <a href="https://github.com/jdemaeyer/brightsky-infrastructure">Published infrastructure</a>, it's easy to run your own Bright Sky!</li>
-    <li><em>June 26, 2020</em>: Added <a href="/docs/#/operations/getCurrentWeather"><code>current_weather</code> endpoint</a>.</li>
-  </ul>
+  <section>
+    <h2>Terms</h2>
+    <div>
+    <p>
+      Bright Sky is free-to-use for all purposes. As it solely provides an additional method to access the DWD's meteorological data, the <a href="https://www.dwd.de/EN/service/legal_notice/legal_notice.html">DWD's Terms of Use</a> apply to all data you retrieve through the API.
+    </p>
+    </div>
+  </section>
 
-  <h4>Feedback and Support</h4>
-  <p>
-  Bright Sky is under active development! If you have any thoughts, questions, feature requests, or other feedback, please feel very welcome to <a href="mailto:jakob@brightsky.dev">shoot me an email</a> or <a href="https://github.com/jdemaeyer/brightsky/issues/new">open an issue</a> in our GitHub repo.
-  </p>
+  <section>
+    <h2>Funding</h2>
+    <div>
+    <p>
+      Bright Sky now handles around 14 million requests per day, and in total has served about <strong id="req-count">10,000,000,000</strong> requests since its launch.
+    </p>
+    <p>
+      I try to keep it alive, fast, and free-of-charge with the help of awesome sponsors on GitHub. <a href="https://github.com/sponsors/jdemaeyer">Maybe you feel like joining them?</a>
+    </p>
+    </div>
+  </section>
 
-  <h4>Terms</h4>
-  <p>
-    Bright Sky is free-to-use for all purposes. As it solely provides an additional method to access the DWD's meteorological data, the <a href="https://www.dwd.de/EN/service/legal_notice/legal_notice.html">DWD's Terms of Use</a> apply to all data you retrieve through the API.
-  </p>
+  <section>
+    <h2>Acknowledgements</h2>
+    <div>
+    <p>
+      Bright Sky's development was boosted by the priceless guidance and support of the <a href="https://www.okfn.de/">Open Knowledge Foundation</a>'s <a href="https://prototypefund.de/">Prototype Fund</a> program, and generously funded by Germany's <a href="https://www.bmbf.de/">Federal Ministry of Education and Research</a>. Obvious as it may be, it should be mentioned that none of this would be possible without the painstaking, never-ending effort of the <a href="https://www.dwd.de/">Deutscher Wetterdienst</a>.
+    </p>
 
-  <h4>Funding</h4>
-  <p>
-    Bright Sky now handles around 14 million requests per day, and in total has served about <strong id="req-count">10,000,000,000</strong> requests since its launch.
-  </p>
-  <p>
-    I try to keep it alive, fast, and free-of-charge with the help of awesome sponsors on GitHub. <a href="https://github.com/sponsors/jdemaeyer">Maybe you feel like joining them?</a>
-  </p>
+    <div class="logos">
+      <a href="https://prototypefund.de/">
+        <img src="img/pf.svg" alt="Prototype Fund">
+      </a>
+      <a href="https://okfn.de/">
+        <img src="img/okfde.svg" alt="Open Knowledge Foundation Germany">
+      </a>
+      <a href="https://www.bmbf.de/">
+        <img src="img/bmbf.svg" alt="Bundesministerium für Bildung und Forschung">
+      </a>
+      <a href="https://www.dwd.de/">
+        <img src="img/dwd.svg" alt="Deutscher Wetterdienst">
+      </a>
+    </div>
+    </div>
+  </section>
 
-  <h4>Acknowledgements</h4>
-  <p>
-    Bright Sky's development was boosted by the priceless guidance and support of the <a href="https://www.okfn.de/">Open Knowledge Foundation</a>'s <a href="https://prototypefund.de/">Prototype Fund</a> program, and generously funded by Germany's <a href="https://www.bmbf.de/">Federal Ministry of Education and Research</a>. Obvious as it may be, it should be mentioned that none of this would be possible without the painstaking, never-ending effort of the <a href="https://www.dwd.de/">Deutscher Wetterdienst</a>.
-  </p>
-
-  <div class="logos">
-    <a href="https://prototypefund.de/">
-      <img src="img/pf.svg" alt="Prototype Fund">
-    </a>
-    <a href="https://okfn.de/">
-      <img src="img/okfde.svg" alt="Open Knowledge Foundation Germany">
-    </a>
-    <a href="https://www.bmbf.de/">
-      <img src="img/bmbf.svg" alt="Bundesministerium für Bildung und Forschung">
-    </a>
-    <a href="https://www.dwd.de/">
-      <img src="img/dwd.svg" alt="Deutscher Wetterdienst">
-    </a>
-  </div>
-
-  <p style="text-align: center"><a href="/imprint/">Imprint</a> &middot; <a href="/privacy/">Privacy</a></p>
+  <footer><a href="/imprint/">Imprint</a> &middot; <a href="/privacy/">Privacy</a></footer>
 
 </body>
 </html>

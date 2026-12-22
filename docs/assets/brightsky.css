@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  display: grid;
+  grid-template-columns: minmax(20px, 1fr) minmax(0, 480px) minmax(0, 600px) minmax(20px, 1fr);
+  margin: 0;
+  font: 17px/1.6 Roboto, sans-serif;
+  color: #1d2b33;
+  background: #fff;
+}
+
+h1, h2, p, ul, pre {
+  margin: 0;
+}
+
+p + p {
+  margin-top: 1em;
+}
+
+a {
+  color: #0f6d80;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid #0f6d80;
+  outline-offset: 3px;
+}
+
+h1 {
+  font-size: 60px;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+
+h2 {
+  font-size: 21px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+em {
+  font-style: normal;
+}
+
+code, pre {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+}
+
+code {
+  font-size: .88em;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li + li {
+  margin-top: .9em;
+}
+
+li > em {
+  display: block;
+  font-size: .85em;
+  color: #5d6c75;
+}
+
+header, .example {
+  grid-row: 1;
+  align-self: center;
+  padding-block: 88px;
+}
+
+header {
+  grid-column: 2;
+  padding-right: 48px;
+}
+
+.logo {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #f0ca79, #f1989c);
+}
+
+.subtitle {
+  margin-top: 12px;
+  font-size: 21px;
+  color: #5d6c75;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.buttons a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  background: #eef2f3;
+  color: inherit;
+  text-decoration: none;
+}
+
+.buttons a:hover {
+  background: #dfe7e9;
+}
+
+.buttons img {
+  width: 17px;
+  height: 17px;
+}
+
+header .buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  max-width: 340px;
+  margin: 34px 0 22px;
+}
+
+header .buttons a {
+  justify-content: center;
+  padding-block: 12px;
+}
+
+header .buttons a:first-child {
+  background: #1d2b33;
+  color: #fff;
+}
+
+header .buttons a:first-child img {
+  filter: invert(1);
+}
+
+.more {
+  font-size: 15px;
+  color: #5d6c75;
+}
+
+.example {
+  grid-column: 3;
+}
+
+pre {
+  overflow-x: auto;
+  padding: 26px 28px;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+  background: #1d2b33;
+  color: #d5dfe3;
+}
+
+pre a {
+  color: #fff;
+}
+
+pre em {
+  color: #f0ca79;
+}
+
+section, footer {
+  grid-column: 2 / 4;
+  padding-block: 40px;
+  border-top: 1px solid #dfe5e7;
+}
+
+section {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: 32px;
+}
+
+section > div {
+  max-width: 680px;
+}
+
+aside {
+  grid-column: 2 / 4;
+  max-width: 680px;
+  margin: 0 0 40px 272px;
+  padding: 32px 36px;
+  border-radius: 14px;
+  background: #fdf3e4;
+}
+
+aside .buttons {
+  margin-top: 22px;
+}
+
+aside .buttons a {
+  background: #fff;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 40px;
+  margin-top: 32px;
+}
+
+.logos img {
+  display: block;
+  height: 72px;
+}
+
+footer {
+  padding-bottom: 80px;
+  font-size: 15px;
+  color: #5d6c75;
+}
+
+@media (max-width: 940px) {
+  body {
+    display: block;
+    padding-inline: 20px;
+  }
+
+  header {
+    padding: 56px 0 36px;
+  }
+
+  header .buttons {
+    max-width: none;
+  }
+
+  .example {
+    padding: 0 0 48px;
+  }
+
+  section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding-block: 32px;
+  }
+
+  aside {
+    margin-left: 0;
+    padding: 28px 22px;
+  }
+}
+
+/* Imprint and privacy policy */
+.page {
+  grid-column: 2 / 4;
+}
+
+.page header {
+  padding: 48px 0 40px;
+}
+
+.page + .page {
+  border-top: 1px solid #dfe5e7;
+}
+
+.page h1 {
+  font-size: clamp(30px, 8vw, 44px);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 40px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.home .logo {
+  width: 28px;
+  height: 28px;
+  margin: 0;
+  border-radius: 7px;
+}
+
+.page h1 + p {
+  margin-top: 12px;
+}
