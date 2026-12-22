@@ -12,6 +12,8 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
+from brightsky import __version__
+
 
 logger = logging.getLogger(__name__)
 
@@ -40,6 +42,29 @@ def configure_logging():
     # Disable some third-party noise
     logging.getLogger('huey').setLevel(logging.INFO)
     logging.getLogger('urllib3').setLevel(logging.WARNING)
+
+
+def configure_sentry(**kwargs):
+    if not os.getenv('SENTRY_DSN'):
+        return
+    import sentry_sdk
+    sentry_sdk.init(
+        dsn=os.getenv('SENTRY_DSN'),
+        release=__version__,
+        # Don't send any client IPs or other personal data
+        data_collection={
+            'user_info': False,
+            'http_bodies': [],
+            'database_query_data': False,
+            'http_headers': {
+                'request': {
+                    'mode': 'denylist',
+                    'terms': ['forwarded', '-ip', 'remote-', 'via', '-user'],
+                },
+            },
+        },
+        **kwargs,
+    )
 
 
 def load_dotenv(path='.env'):
