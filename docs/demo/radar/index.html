@@ -191,7 +191,11 @@
         projection: projection,
         imageExtent: gridExtent,
         interpolate: false,
-        attributions: '© <a href="https://www.dwd.de/">DWD</a>',
+        attributions: [
+          '© <a href="https://www.dwd.de/">DWD</a>',
+          '<a href="/imprint/">Imprint</a>',
+          '<a href="/privacy/">Privacy</a>',
+        ],
       });
 
       return {

@@ -204,6 +204,8 @@
       maxZoom: 19,
       attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
     }).addTo(map);
+    map.attributionControl.addAttribution('<a href="/imprint/">Imprint</a>');
+    map.attributionControl.addAttribution('<a href="/privacy/">Privacy</a>');
 
     // Also available from https://maps.dwd.de/geoserver/wfs?SERVICE=WFS&VERSION=2.0.0&REQUEST=GetFeature&TYPENAMES=Warngebiete_Gemeinden&OUTPUTFORMAT=json
     const cellsProm = fetch('/demo/alerts/cells.json').then((resp) => resp.json());

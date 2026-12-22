@@ -59,10 +59,12 @@
     const navLinkTemplate = document.getElementById('navlink');
 
     const navLinks = [
-      ['Quickstart', 'quickstart'],
-      ['Good to Know', 'good-to-know'],
-      ['Useful Links', 'useful-links'],
-      ['Data Sources', 'data-sources'],
+      ['Quickstart', '#/#quickstart'],
+      ['Good to Know', '#/#good-to-know'],
+      ['Useful Links', '#/#useful-links'],
+      ['Data Sources', '#/#data-sources'],
+      ['Imprint', '/imprint/'],
+      ['Privacy', '/privacy/'],
     ]
 
     const addTocEntries = (mutationList, observer) => {
@@ -71,13 +73,13 @@
       observer.disconnect();
       const toc = link.parentNode;
       const divider = link.nextSibling;
-      for (let [label, slug] of navLinks) {
+      for (let [label, href] of navLinks) {
         const clone = navLinkTemplate.content.cloneNode(true);
         let a = clone.querySelector('a');
         let div = a.querySelector('div');
         let labelDiv = div.querySelector('div');
-        a.href = `#/#${slug}`;
-        div.id = `sl-toc-/#${slug}`;
+        a.href = href;
+        div.id = `sl-toc-${href.replace(/^#/, '')}`;
         div.title = label;
         labelDiv.textContent = label;
         toc.insertBefore(clone, divider);
