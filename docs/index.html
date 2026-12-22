@@ -102,39 +102,24 @@
 
   <script>
     document.addEventListener('DOMContentLoaded', function() {
-      // We've handled roughly 140 million requests in 2021, and maybe 20 million
-      // in 2020. 2022 saw about 550 million requests, and 2023 averages around
-      // 2 million requests per day (per 2023-08-08)
-      const startDate = new Date(2023, 0, 1);
-      var reqCount = Math.floor(
-        710_000_000 + (new Date() - startDate) / 86_400_000 * 2_000_000);
-
-      const counterInterval = 86_400_000 / 2_000_000;
+      // Rough estimate: about 1.15 billion requests until August 2023 (at 2
+      // million per day), growing to 14 million per day by October 2026
+      const startDate = new Date(2026, 11, 22);
       const counterSpan = document.getElementById('req-count')
 
       function updateCounter() {
-        counterSpan.innerHTML = (reqCount++).toLocaleString('en');
+        const reqCount = Math.floor(
+          10_000_000_000 + (new Date() - startDate) / 86_400_000 * 14_000_000);
+        counterSpan.innerHTML = reqCount.toLocaleString('en');
       }
 
-      setInterval(updateCounter, counterInterval);
+      updateCounter();
+      setInterval(updateCounter, 50);
     });
   </script>
 </head>
 
 <body>
-
-  <div style="background-color: #fff; color: #666; margin-top: 1rem; padding: 1rem 2rem; border: 1px solid #aaa; border-radius: 4px">
-    <h5 style="margin-top: 1rem; margin-bottom: 0">Been a while?</h5>
-    <p>
-      Bright Sky was in a second round of public funding throughout the summer of 2023! <strong>Check out some of our new features</strong>:
-    </p>
-    <ul style="margin-top: 0">
-      <li style="margin-bottom: 0"><a href="/docs/#/operations/getRadar">Weather Radar 📡</a> (<a href="/demo/radar/">live demo</a>)</li>
-      <li style="margin-bottom: 0"><a href="/docs/#/operations/getWeather">Precipitation Probabilities 🙏</a></li>
-      <li style="margin-bottom: 0"><a href="/docs/#/operations/getWeather">Solar Radiation ✨</a></li>
-      <li style="margin-bottom: 0"><a href="/docs/#/operations/getAlerts">Weather Alerts 🚨</a> (<a href="/demo/alerts/">live demo</a>)</li>
-    </ul>
-  </div>
 
   <div class="hero" style="text-align: left">
     <div class="title">
@@ -150,6 +135,9 @@
       <a href="https://github.com/jdemaeyer/brightsky/" class="boxed"><img src="img/github.svg">Source</a>
       <a href="https://ko-fi.com/jdemaeyer" class="boxed"><img src="img/heart.svg">Donate</a>
     </div>
+    <p style="text-align: center; margin-top: 1.5rem">
+      More live demos: <a href="demo/radar/">Weather Radar 📡</a> &middot; <a href="demo/alerts/">Weather Alerts 🚨</a>
+    </p>
   </div>
 
   <pre>
@@ -253,7 +241,7 @@ $ curl <a href="https://api.brightsky.dev/weather?lat=52&lon=7.6&date=2020-04-21
 
   <h4>Funding</h4>
   <p>
-    Bright Sky now handles more than two million requests per day, and in total has served about <strong id="req-count">150,000,000</strong> requests since its launch.
+    Bright Sky now handles around 14 million requests per day, and in total has served about <strong id="req-count">10,000,000,000</strong> requests since its launch.
   </p>
   <p>
     I try to keep it alive, fast, and free-of-charge with the help of awesome sponsors on GitHub. <a href="https://github.com/sponsors/jdemaeyer">Maybe you feel like joining them?</a>
