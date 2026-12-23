@@ -550,6 +550,50 @@ def test_weather_fallback_fills_per_field(db, api):
     assert 'temperature' not in fb
 
 
+def test_weather_fallback_long_timespan(db, api):
+    def _source(station_id, offset):
+        return {
+            'observation_type': 'historical',
+            'lat': 52 + offset,
+            'lon': 7.6,
+            'height': 50,
+            'station_name': station_id,
+            'dwd_station_id': station_id,
+            'wmo_station_id': station_id,
+        }
+
+    timestamps = [
+        datetime.datetime(2020, 6, day, 12, tzinfo=tzutc()) for day in (1, 5)
+    ]
+    # Export farthest source first so that IDs do not match the distance order
+    for source, values in [
+        (_source('99905', .25), {'cloud_cover': 10, 'sunshine': 1800}),
+        (_source('99904', .2), {'cloud_cover': 20}),
+        (_source('99903', .15), {'cloud_cover': 30}),
+        (_source('99902', .1), {'cloud_cover': 40}),
+        (_source('99901', .01), {'temperature': 293.15}),
+    ]:
+        DBExporter().export(
+            [{'timestamp': ts, **source, **values} for ts in timestamps]
+        )
+    resp = api.get(
+        '/weather?lat=52&lon=7.6'
+        '&date=2020-06-01T12:00&last_date=2020-06-05T12:00'
+    )
+    assert resp.status_code == 200
+    sources = {s['station_name']: s['id'] for s in resp.json()['sources']}
+    weather = resp.json()['weather']
+    assert len(weather) == 2
+    for w in weather:
+        assert w['temperature'] == 20.0
+        assert w['cloud_cover'] == 40
+        assert w['sunshine'] == 30.0
+        assert w['fallback_source_ids'] == {
+            'cloud_cover': sources['99902'],
+            'sunshine': sources['99905'],
+        }
+
+
 def test_synop_disallows_lat_lon(data, api):
     resp = api.get(
         '/synop',

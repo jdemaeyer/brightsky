@@ -138,25 +138,27 @@ async def _fill_missing_fields(conn, weather_rows, source_ids):
         'source_ids': source_ids,
     }
     if (max_date - min_date).days >= 3:
-        per_field_sql = ' UNION '.join(
-            f"""(
-            SELECT source_id
+        counts_sql = f"""
+            SELECT
+                source_id,
+                {', '.join(f'count({f}) AS {f}' for f in missing_fields)}
             FROM weather
             WHERE
                 timestamp BETWEEN {{date}} AND {{last_date}} AND
-                source_id = ANY({{source_ids}}::int[]) AND
-                {f} IS NOT NULL
+                source_id = ANY({{source_ids}}::int[])
             GROUP BY source_id
-            ORDER BY array_position({{source_ids}}::int[], source_id)
-            LIMIT 3
-            )"""
-            for f in missing_fields
-        )
-        trim_sql, trim_params = topg(per_field_sql, params)
-        useful_ids = [
-            r['source_id']
-            for r in await conn.fetch(trim_sql, *trim_params)
-        ]
+        """
+        counts_sql, counts_params = topg(counts_sql, params)
+        counts = {
+            r['source_id']: r
+            for r in await conn.fetch(counts_sql, *counts_params)
+        }
+        candidate_ids = [id_ for id_ in source_ids if id_ in counts]
+        useful = set()
+        for f in missing_fields:
+            useful.update([id_ for id_ in candidate_ids if counts[id_][f]][:3])
+        # Keep source_ids order
+        useful_ids = [id_ for id_ in candidate_ids if id_ in useful]
         if not useful_ids:
             return
         params['source_ids'] = useful_ids
