@@ -44,7 +44,7 @@ def configure_logging():
     logging.getLogger('urllib3').setLevel(logging.WARNING)
 
 
-def configure_sentry(**kwargs):
+def configure_sentry(stack_frame_variables=False, **kwargs):
     if not os.getenv('SENTRY_DSN'):
         return
     import sentry_sdk
@@ -56,6 +56,7 @@ def configure_sentry(**kwargs):
             'user_info': False,
             'http_bodies': [],
             'database_query_data': False,
+            'stack_frame_variables': stack_frame_variables,
             'http_headers': {
                 'request': {
                     'mode': 'denylist',
@@ -64,6 +65,15 @@ def configure_sentry(**kwargs):
             },
         },
         **kwargs,
+    )
+
+
+def configure_sentry_web():
+    configure_sentry(
+        # Stack frame vars contain raw request headers including client IPs
+        stack_frame_variables=False,
+        # Disable sampling even for requests with sentry-trace header
+        traces_sampler=lambda context: 0,
     )
 
 

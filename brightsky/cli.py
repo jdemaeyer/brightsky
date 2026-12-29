@@ -7,7 +7,7 @@ from fastapi.testclient import TestClient
 from huey.consumer_options import ConsumerConfig
 
 from brightsky import db, tasks
-from brightsky.utils import parse_date
+from brightsky.utils import configure_sentry_web, parse_date
 from brightsky.web import app
 from brightsky.worker import huey
 
@@ -90,6 +90,7 @@ def work(workers):
 @click.option('--workers', default=1, type=int, help='Number of workers')
 def serve(bind, reload, workers):
     """Start brightsky API webserver."""
+    configure_sentry_web()
     host, port = bind.rsplit(':', 1)
     uvicorn.run(
         'brightsky.web:app',
